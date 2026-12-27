@@ -6,4 +6,4 @@ The Xcode project targets iOS 12.0 and arm64. Build with an Xcode version that s
 
 Open `Well.xcodeproj`, choose a signing team if building for a device, then build. The unsigned app may be built without signing for simulator or repackaged for local sideload workflows.
 
-Codemagic workflow: `codemagic.yaml`. It uses Xcode 16.4 and builds an unsigned iOS 15+ IPA. This workflow does not support iPhone 6.
+Codemagic workflow: `codemagic.yaml`. It uses Xcode 16.4 and builds an unsigned IPA with the project deployment target of iOS 12.0. The archive must be signed before installation on a physical iPhone.
