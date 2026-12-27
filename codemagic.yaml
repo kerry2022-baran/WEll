@@ -1,0 +1,22 @@
+workflows:
+  well-unsigned-ipa:
+    name: Well unsigned IPA
+    max_build_duration: 120
+    instance_type: mac_mini_m2
+    environment:
+      xcode: 16.4
+    scripts:
+      - name: Build unsigned iPhone app
+        script: |
+          xcodebuild -project "$CM_BUILD_DIR/Well.xcodeproj" -scheme Well -sdk iphoneos -destination "generic/platform=iOS" -configuration Release CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO IPHONEOS_DEPLOYMENT_TARGET=15.0 build
+      - name: Package unsigned IPA
+        script: |
+          APP_PATH=$(find "$HOME/Library/Developer/Xcode/DerivedData" -path "*/Build/Products/Release-iphoneos/Well.app" -print -quit)
+          test -n "$APP_PATH"
+          mkdir -p "$CM_BUILD_DIR/unsigned/Payload"
+          cp -R "$APP_PATH" "$CM_BUILD_DIR/unsigned/Payload/Well.app"
+          cd "$CM_BUILD_DIR/unsigned"
+          zip -qr "$CM_BUILD_DIR/Well-unsigned.ipa" Payload
+    artifacts:
+      - Well-unsigned.ipa
+      - /tmp/xcodebuild_logs/*.log
