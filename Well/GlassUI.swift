@@ -57,7 +57,7 @@ final class IconView: UIView {
         switch kind {
         case .microphone:
             let capsule = CGRect(x: w*0.38, y: h*0.12, width: w*0.24, height: h*0.48)
-            context.addRoundedRect(in: capsule, cornerWidth: w*0.12, cornerHeight: w*0.12); context.strokePath()
+            context.addPath(CGPath(roundedRect: capsule, cornerWidth: capsule.width/2, cornerHeight: capsule.width/2, transform: nil)); context.strokePath()
             context.beginPath(); context.addArc(center: CGPoint(x:w/2,y:h*0.53), radius:w*0.29, startAngle:CGFloat.pi, endAngle:0, clockwise:false); context.strokePath()
             line([CGPoint(x:w/2,y:h*0.82),CGPoint(x:w/2,y:h*0.68)]); line([CGPoint(x:w*0.34,y:h*0.84),CGPoint(x:w*0.66,y:h*0.84)])
         case .search:
@@ -65,15 +65,17 @@ final class IconView: UIView {
         case .wifi:
             for scale in [CGFloat(0.78), CGFloat(0.52), CGFloat(0.25)] { context.beginPath(); context.addArc(center: CGPoint(x:w/2,y:h*0.77), radius:w*scale*0.52, startAngle:CGFloat.pi*1.17, endAngle:CGFloat.pi*1.83, clockwise:false); context.strokePath() }; context.fillEllipse(in:CGRect(x:w*0.44,y:h*0.76,width:w*0.12,height:w*0.12))
         case .bluetooth:
-            line([CGPoint(x:w*0.48,y:h*0.08),CGPoint(x:w*0.48,y:h*0.92),CGPoint(x:w*0.78,y:h*0.68),CGPoint(x:w*0.25,y:h*0.29),CGPoint(x:w*0.48,y:h*0.08),CGPoint(x:w*0.78,y:h*0.32),CGPoint(x:w*0.25,y:h*0.71),CGPoint(x:w*0.48,y:h*0.92)])
+            let points: [(CGFloat, CGFloat)] = [(0.48, 0.08), (0.48, 0.92), (0.78, 0.68), (0.25, 0.29), (0.48, 0.08), (0.78, 0.32), (0.25, 0.71), (0.48, 0.92)]
+            line(points.map { CGPoint(x: w * $0.0, y: h * $0.1) })
         case .airplane:
-            line([CGPoint(x:w*0.48,y:h*0.08),CGPoint(x:w*0.58,y:h*0.48),CGPoint(x:w*0.88,y:h*0.65),CGPoint(x:w*0.88,y:h*0.75),CGPoint(x:w*0.56,y:h*0.67),CGPoint(x:w*0.56,y:h*0.88),CGPoint(x:w*0.70,y:h*0.98),CGPoint(x:w*0.70,y:h*1.03),CGPoint(x:w*0.48,y:h*0.96),CGPoint(x:w*0.26,y:h*1.03),CGPoint(x:w*0.26,y:h*0.98),CGPoint(x:w*0.40,y:h*0.88),CGPoint(x:w*0.40,y:h*0.67),CGPoint(x:w*0.12,y:h*0.75),CGPoint(x:w*0.12,y:h*0.65),CGPoint(x:w*0.42,y:h*0.48),CGPoint(x:w*0.48,y:h*0.08)])
+            let points: [(CGFloat, CGFloat)] = [(0.48, 0.08), (0.58, 0.48), (0.88, 0.65), (0.88, 0.75), (0.56, 0.67), (0.56, 0.88), (0.70, 0.98), (0.70, 1.03), (0.48, 0.96), (0.26, 1.03), (0.26, 0.98), (0.40, 0.88), (0.40, 0.67), (0.12, 0.75), (0.12, 0.65), (0.42, 0.48), (0.48, 0.08)]
+            line(points.map { CGPoint(x: w * $0.0, y: h * $0.1) })
         case .accessibility:
             context.strokeEllipse(in:CGRect(x:w*0.40,y:h*0.08,width:w*0.20,height:h*0.20)); line([CGPoint(x:w*0.16,y:h*0.40),CGPoint(x:w*0.84,y:h*0.40)]); line([CGPoint(x:w*0.50,y:h*0.41),CGPoint(x:w*0.50,y:h*0.62),CGPoint(x:w*0.32,y:h*0.89)]); line([CGPoint(x:w*0.50,y:h*0.62),CGPoint(x:w*0.68,y:h*0.89)])
         case .general:
             context.strokeEllipse(in:CGRect(x:w*0.13,y:h*0.13,width:w*0.74,height:h*0.74)); context.strokeEllipse(in:CGRect(x:w*0.34,y:h*0.34,width:w*0.32,height:h*0.32))
         case .vpn:
-            context.addRoundedRect(in:CGRect(x:w*0.20,y:h*0.40,width:w*0.60,height:h*0.45),cornerWidth:4,cornerHeight:4); context.strokePath(); context.beginPath(); context.addArc(center:CGPoint(x:w/2,y:h*0.41),radius:w*0.20,startAngle:CGFloat.pi,endAngle:0,clockwise:false); context.strokePath()
+            context.addPath(CGPath(roundedRect:CGRect(x:w*0.20,y:h*0.40,width:w*0.60,height:h*0.45),cornerWidth:4,cornerHeight:4,transform:nil)); context.strokePath(); context.beginPath(); context.addArc(center:CGPoint(x:w/2,y:h*0.41),radius:w*0.20,startAngle:CGFloat.pi,endAngle:0,clockwise:false); context.strokePath()
         case .plus:
             line([CGPoint(x:w*0.5,y:h*0.18),CGPoint(x:w*0.5,y:h*0.82)]); line([CGPoint(x:w*0.18,y:h*0.5),CGPoint(x:w*0.82,y:h*0.5)])
         case .chevron:
